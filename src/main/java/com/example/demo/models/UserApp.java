@@ -19,10 +19,19 @@ public class UserApp {
     @Column(unique = true)
     private String username;
     private String password;
+    @Column(nullable= false)
+    private String role = "USER";
 
 
     public UserApp(String username, String password) {
         this.username = username;
         this.password = password;
+        this.role = "USER";
+    }
+
+    public UserApp(String username, String password, String role) {
+        this.username = username;
+        this.password = password;
+        this.role = role;
     }
 }
